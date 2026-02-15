@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="description" content="집중력을 높이는 포모도로 타이머 앱">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="포모도로">
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icons/favicon.ico">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/timer.css">
+  <link rel="stylesheet" href="./css/todo.css">
+  <link rel="stylesheet" href="./css/stats.css">
+  <link rel="stylesheet" href="./css/settings.css">
+  <link rel="stylesheet" href="./css/components.css">
+
+  <title>포모도로 타이머</title>
+</head>
+<body>
+  <!-- App Bar -->
+  <header class="app-bar">
+    <h1 class="app-bar__title" data-i18n="appName">포모도로 타이머</h1>
+    <button class="app-bar__settings" id="btn-settings" aria-label="설정">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Timer View -->
+    <section class="view view--timer active" id="view-timer">
+      <p class="timer__phase" id="timer-phase" data-i18n="focus">집중 시간</p>
+
+      <div class="timer__ring-container">
+        <svg class="timer__ring" viewBox="0 0 36 36">
+          <circle class="timer__ring-bg"
+            cx="18" cy="18" r="16"
+            fill="none" stroke-width="2.5"/>
+          <circle class="timer__ring-progress"
+            id="timer-ring-progress"
+            cx="18" cy="18" r="16"
+            fill="none" stroke-width="2.5"
+            stroke-dasharray="100.53"
+            stroke-dashoffset="0"
+            stroke-linecap="round"
+            transform="rotate(-90 18 18)"/>
+        </svg>
+        <div class="timer__display">
+          <span class="timer__time" id="timer-time" role="timer" aria-live="polite">25:00</span>
+        </div>
+      </div>
+
+      <p class="timer__session" id="timer-session">
+        <span data-i18n="session">세션</span>: <span id="timer-session-count">0</span> / <span id="timer-session-total">4</span>
+      </p>
+
+      <div class="timer__controls">
+        <button class="btn btn--primary" id="btn-start" data-i18n="start">시작</button>
+        <button class="btn btn--secondary" id="btn-reset" data-i18n="reset">초기화</button>
+      </div>
+
+      <div class="timer__current-task" id="timer-current-task" style="display: none;">
+        <span class="timer__current-task-label" data-i18n="currentTask">현재 작업:</span>
+        <span class="timer__current-task-text" id="timer-current-task-text"></span>
+      </div>
+    </section>
+
+    <!-- Todo View -->
+    <section class="view view--todo" id="view-todo">
+      <form class="todo__form" id="todo-form">
+        <input
+          type="text"
+          class="todo__input"
+          id="todo-input"
+          data-i18n-placeholder="addTodo"
+          placeholder="새 할일 추가..."
+          autocomplete="off"
+          maxlength="100"
+        >
+        <button type="submit" class="btn btn--primary btn--sm" data-i18n="add">추가</button>
+      </form>
+
+      <div class="todo__list" id="todo-list">
+        <!-- Todo items rendered here -->
+      </div>
+
+      <p class="todo__summary" id="todo-summary">
+        <span data-i18n="completed">완료</span>: <span id="todo-completed-count">0</span> / <span id="todo-total-count">0</span>
+      </p>
+    </section>
+
+    <!-- Stats View -->
+    <section class="view view--stats" id="view-stats">
+      <h2 class="stats__title" data-i18n="todayStats">오늘의 통계</h2>
+
+      <div class="stats__cards">
+        <div class="stats__card">
+          <span class="stats__card-value" id="stats-sessions">0</span>
+          <span class="stats__card-label" data-i18n="sessions">세션</span>
+        </div>
+        <div class="stats__card">
+          <span class="stats__card-value" id="stats-focus-time">0<small data-i18n="minutes">분</small></span>
+          <span class="stats__card-label" data-i18n="focusTime">집중 시간</span>
+        </div>
+        <div class="stats__card">
+          <span class="stats__card-value" id="stats-completed-tasks">0</span>
+          <span class="stats__card-label" data-i18n="completedTasks">완료 작업</span>
+        </div>
+        <div class="stats__card">
+          <span class="stats__card-value" id="stats-streak">0<small data-i18n="days">일</small></span>
+          <span class="stats__card-label" data-i18n="streak">연속</span>
+        </div>
+      </div>
+
+      <h2 class="stats__title" data-i18n="weeklyChart">주간 차트</h2>
+      <div class="stats__chart-container">
+        <canvas id="stats-chart" width="320" height="200"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <!-- Settings Modal -->
+  <div class="modal" id="settings-modal" role="dialog" aria-labelledby="settings-title" aria-hidden="true">
+    <div class="modal__backdrop" id="settings-backdrop"></div>
+    <div class="modal__content">
+      <div class="modal__header">
+        <button class="modal__close" id="settings-close" aria-label="닫기">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+        <h2 class="modal__title" id="settings-title" data-i18n="settings">설정</h2>
+      </div>
+
+      <div class="modal__body">
+        <!-- Timer Settings -->
+        <div class="settings__section">
+          <h3 class="settings__section-title" data-i18n="timerSettings">타이머 설정</h3>
+          <div class="settings__row">
+            <label for="setting-focus" data-i18n="focusDuration">집중 시간</label>
+            <div class="settings__input-group">
+              <input type="number" id="setting-focus" min="1" max="120" value="25" class="settings__input">
+              <span data-i18n="minutes">분</span>
+            </div>
+          </div>
+          <div class="settings__row">
+            <label for="setting-short-break" data-i18n="shortBreakDuration">짧은 휴식</label>
+            <div class="settings__input-group">
+              <input type="number" id="setting-short-break" min="1" max="60" value="5" class="settings__input">
+              <span data-i18n="minutes">분</span>
+            </div>
+          </div>
+          <div class="settings__row">
+            <label for="setting-long-break" data-i18n="longBreakDuration">긴 휴식</label>
+            <div class="settings__input-group">
+              <input type="number" id="setting-long-break" min="1" max="60" value="15" class="settings__input">
+              <span data-i18n="minutes">분</span>
+            </div>
+          </div>
+          <div class="settings__row">
+            <label for="setting-sessions" data-i18n="sessionsCount">세션 수</label>
+            <div class="settings__input-group">
+              <input type="number" id="setting-sessions" min="1" max="12" value="4" class="settings__input">
+              <span data-i18n="sessionsUnit">회</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notification Settings -->
+        <div class="settings__section">
+          <h3 class="settings__section-title" data-i18n="notificationSettings">알림 설정</h3>
+          <div class="settings__row">
+            <label for="setting-sound" data-i18n="soundEnabled">알림음</label>
+            <label class="toggle">
+              <input type="checkbox" id="setting-sound" checked>
+              <span class="toggle__slider"></span>
+            </label>
+          </div>
+          <div class="settings__row">
+            <label for="setting-vibration" data-i18n="vibrationEnabled">진동</label>
+            <label class="toggle">
+              <input type="checkbox" id="setting-vibration" checked>
+              <span class="toggle__slider"></span>
+            </label>
+          </div>
+          <div class="settings__row">
+            <label for="setting-notification" data-i18n="browserNotification">브라우저 알림</label>
+            <button class="btn btn--sm btn--outline" id="setting-notification" data-i18n="allow">허용</button>
+          </div>
+        </div>
+
+        <!-- Appearance -->
+        <div class="settings__section">
+          <h3 class="settings__section-title" data-i18n="appearance">외관</h3>
+          <div class="settings__row">
+            <label data-i18n="theme">테마</label>
+            <div class="settings__toggle-group">
+              <button class="btn btn--sm btn--toggle active" id="theme-dark" data-i18n="dark">다크</button>
+              <button class="btn btn--sm btn--toggle" id="theme-light" data-i18n="light">라이트</button>
+            </div>
+          </div>
+          <div class="settings__row">
+            <label data-i18n="language">언어</label>
+            <div class="settings__toggle-group">
+              <button class="btn btn--sm btn--toggle active" id="lang-ko">한국어</button>
+              <button class="btn btn--sm btn--toggle" id="lang-en">English</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data -->
+        <div class="settings__section">
+          <h3 class="settings__section-title" data-i18n="data">데이터</h3>
+          <div class="settings__row settings__row--buttons">
+            <button class="btn btn--sm btn--outline" id="btn-export" data-i18n="exportData">데이터 내보내기</button>
+            <button class="btn btn--sm btn--outline" id="btn-import" data-i18n="importData">데이터 가져오기</button>
+          </div>
+          <div class="settings__row">
+            <button class="btn btn--sm btn--danger" id="btn-reset-data" data-i18n="resetData">데이터 초기화</button>
+          </div>
+        </div>
+
+        <p class="settings__version">v1.0.0</p>
+      </div>
+    </div>
+    <input type="file" id="import-file" accept=".json" style="display:none">
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" role="tablist">
+    <button class="bottom-nav__tab active" data-view="timer" role="tab" aria-selected="true" aria-label="타이머">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+      </svg>
+      <span data-i18n="timer">타이머</span>
+    </button>
+    <button class="bottom-nav__tab" data-view="todo" role="tab" aria-selected="false" aria-label="할 일">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+      </svg>
+      <span data-i18n="todos">할 일</span>
+    </button>
+    <button class="bottom-nav__tab" data-view="stats" role="tab" aria-selected="false" aria-label="통계">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+      </svg>
+      <span data-i18n="stats">통계</span>
+    </button>
+  </nav>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

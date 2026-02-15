@@ -1,0 +1,87 @@
+.view--timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  padding-top: var(--space-2xl);
+}
+
+.view--timer.active {
+  display: flex;
+}
+
+.timer__phase {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--ring-color);
+  text-align: center;
+  transition: color var(--transition);
+}
+
+/* Circular Progress Ring */
+.timer__ring-container {
+  position: relative;
+  width: clamp(200px, 60vw, 280px);
+  height: clamp(200px, 60vw, 280px);
+}
+
+.timer__ring {
+  width: 100%;
+  height: 100%;
+}
+
+.timer__ring-bg {
+  stroke: var(--ring-bg);
+}
+
+.timer__ring-progress {
+  stroke: var(--ring-color);
+  transition: stroke var(--transition), stroke-dashoffset 0.3s ease;
+}
+
+.timer__display {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timer__time {
+  font-family: var(--font-mono);
+  font-size: var(--timer-font-size);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+}
+
+/* Session Counter */
+.timer__session {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+/* Controls */
+.timer__controls {
+  display: flex;
+  gap: var(--space-md);
+}
+
+/* Current Task */
+.timer__current-task {
+  text-align: center;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  max-width: 100%;
+}
+
+.timer__current-task-label {
+  color: var(--text-secondary);
+  margin-right: var(--space-xs);
+}
+
+.timer__current-task-text {
+  color: var(--text-primary);
+}

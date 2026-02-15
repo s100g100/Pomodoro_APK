@@ -1,0 +1,63 @@
+.view--stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.view--stats.active {
+  display: flex;
+}
+
+.stats__title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Cards Grid */
+.stats__cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+}
+
+.stats__card {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-sm);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.stats__card-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+}
+
+.stats__card-value small {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-left: 2px;
+}
+
+.stats__card-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* Chart */
+.stats__chart-container {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-sm);
+  padding: var(--space-md);
+}
+
+.stats__chart-container canvas {
+  width: 100%;
+  height: auto;
+}
